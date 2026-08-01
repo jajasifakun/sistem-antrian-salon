@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistem Informasi Laundry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="navbar" aria-label="Navigasi utama">
+      <div class="brand">Laundry<span>Pro</span></div>
+      <div class="nav-links">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#pesanan">Pesanan</a>
+        <a href="#layanan">Layanan</a>
+      </div>
+    </nav>
+    <section class="hero-content">
+      <div>
+        <p class="eyebrow">Sistem Informasi Laundry</p>
+        <h1>Kelola pelanggan, cucian, pembayaran, dan status order dalam satu aplikasi.</h1>
+        <p class="hero-copy">Aplikasi ringan berbasis browser dengan penyimpanan lokal, cocok untuk demo, UMKM laundry, dan pengembangan lanjutan.</p>
+        <a class="button primary" href="#pesanan">Tambah Pesanan</a>
+      </div>
+      <div class="hero-card" aria-label="Ringkasan hari ini">
+        <span>Total pendapatan</span>
+        <strong id="heroRevenue">Rp0</strong>
+        <small>Dihitung dari pesanan selesai dan dibayar.</small>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="dashboard" class="dashboard grid"></section>
+
+    <section id="pesanan" class="panel two-column">
+      <div>
+        <p class="eyebrow">Input Transaksi</p>
+        <h2>Form Pesanan Laundry</h2>
+        <form id="orderForm" class="form">
+          <label>Nama pelanggan
+            <input id="customerName" type="text" placeholder="Contoh: Siti Aminah" required>
+          </label>
+          <label>No. telepon
+            <input id="phone" type="tel" placeholder="0812xxxx" required>
+          </label>
+          <label>Layanan
+            <select id="service" required></select>
+          </label>
+          <label>Berat (kg)
+            <input id="weight" type="number" min="0.5" step="0.1" value="1" required>
+          </label>
+          <label>Status
+            <select id="status">
+              <option value="Diterima">Diterima</option>
+              <option value="Dicuci">Dicuci</option>
+              <option value="Disetrika">Disetrika</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Diambil">Diambil</option>
+            </select>
+          </label>
+          <label>Pembayaran
+            <select id="payment">
+              <option value="Belum dibayar">Belum dibayar</option>
+              <option value="Dibayar">Dibayar</option>
+            </select>
+          </label>
+          <button class="button primary" type="submit">Simpan Pesanan</button>
+        </form>
+      </div>
+      <div class="receipt">
+        <p class="eyebrow">Estimasi Biaya</p>
+        <h3 id="estimateTotal">Rp0</h3>
+        <p id="estimateDetail">Pilih layanan dan berat cucian untuk menghitung biaya otomatis.</p>
+      </div>
+    </section>
+
+    <section id="layanan" class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Daftar Layanan</p>
+          <h2>Paket Laundry</h2>
+        </div>
+        <button id="resetData" class="button secondary" type="button">Reset Data Demo</button>
+      </div>
+      <div id="serviceCards" class="service-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Manajemen</p>
+          <h2>Data Pesanan</h2>
+        </div>
+        <input id="searchOrder" class="search" type="search" placeholder="Cari pelanggan / status...">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Pelanggan</th>
+              <th>Layanan</th>
+              <th>Berat</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Bayar</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="orderTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 LaundryPro - Sistem informasi laundry sederhana.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
