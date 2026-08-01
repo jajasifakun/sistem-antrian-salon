@@ -1,0 +1,17 @@
+{
+  "name": "sistem-informasi-laundry",
+  "version": "1.0.0",
+  "description": "Sistem informasi laundry berbasis web untuk mengelola pelanggan, pesanan, pembayaran, dan laporan.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --check server.js && node --check app.js"
+  },
+  "keywords": [
+    "laundry",
+    "sistem-informasi",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "MIT"
+}
